@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeton Gerçeği</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🪙 Jeton Gerçeği</h1>
+    <p>Oyun parası gerçek parayı saklıyor. Almak istediğim şeyin bana gerçekte kaça patladığını göreyim.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Almak istediklerim</h2>
+        <ol id="esyalar" class="liste"></ol>
+        <form id="esyaForm" class="satir-form">
+          <input id="esyaAd" maxlength="40" placeholder="Ne? (ör. kostüm)" aria-label="Eşyanın adı" required>
+          <input id="esyaJeton" type="number" min="1" step="1" placeholder="Kaç jeton?" aria-label="Kaç jeton" required>
+          <button type="submit">Ekle</button>
+        </form>
+        <label class="bakiye">Elimde zaten olan jeton <input id="bakiye" type="number" min="0" step="1" value="0"></label>
+      </div>
+
+      <div class="kart sonuc" id="sonuc"></div>
+    </section>
+
+    <section class="sag">
+      <div class="kart">
+        <h2>Mağazadaki paketler</h2>
+        <p class="not ust">Kendi oyunumda gördüğüm paketleri ve fiyatlarını yazıyorum.</p>
+        <table class="paketler">
+          <thead><tr><th>Jeton</th><th>Fiyat (TL)</th><th>100 jeton</th><th></th></tr></thead>
+          <tbody id="paketler"></tbody>
+        </table>
+        <button type="button" id="paketEkle" class="ikinci">+ Paket ekle</button>
+      </div>
+
+      <div class="kart">
+        <h2>Çevirici</h2>
+        <label class="cevir"><span><input id="cevirJeton" type="number" min="0" step="1" value="1000"> jeton</span> <b id="cevirSonuc">=</b></label>
+        <p class="not" id="cevirNot"></p>
+      </div>
+
+      <div class="kart">
+        <h2>Harcama günlüğüm</h2>
+        <form id="harcamaForm" class="harcama-form">
+          <input id="hTarih" type="date" aria-label="Tarih" required>
+          <input id="hFiyat" inputmode="decimal" placeholder="Kaç TL?" aria-label="Kaç TL" required>
+          <input id="hNot" maxlength="60" placeholder="Not (ör. 400 jeton)" aria-label="Not">
+          <button type="submit">Yaz</button>
+        </form>
+        <label class="limit">Aylık sınırım (TL) <input id="limit" inputmode="decimal" placeholder="ör. 500"></label>
+        <div id="aylar" class="aylar"></div>
+        <ol id="kayitlar" class="liste kucuk"></ol>
+      </div>
+
+      <div class="kart islemler">
+        <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+        <button type="button" id="yedekAl" class="ikinci">Yedek al</button>
+        <label class="ikinci dugme">Yedek yükle<input id="yedekYukle" type="file" accept="application/json,.json"></label>
+        <button type="button" id="sifirla" class="ikinci tehlike">Hepsini sil</button>
+        <p class="not" id="islemYazi">Her şey sadece bu tarayıcıda duruyor. Hiçbir mağazaya bağlanmıyorum.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
