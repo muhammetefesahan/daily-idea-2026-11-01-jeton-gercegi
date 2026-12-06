@@ -8,7 +8,7 @@ Aklıma bu geldi: Bugün Reddit'te biri, 11 yaşındaki yeğeninin oyun için bi
 
 ## Ben nasıl kullanıyorum?
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben **Mağazadaki paketler** kısmına oyunumun mağazasında gördüğüm paketleri yazıyorum: kaç jeton, kaç TL. Yanında 100 jetonun kaç TL'ye geldiği, hangi paketin en iyi ve en pahalı olduğu çıkıyor.
 3. Ben **Almak istediklerim** kısmına eşyaları ve jeton fiyatlarını ekliyorum. Elimde zaten jeton varsa onu da yazıyorum.
 4. Ben altın renkli kartta **gerçek fiyatı** görüyorum: hangi paketleri alırsam en ucuza gelir, kaç jeton artar, paketler tam denk gelmediği için ne kadar fazla ödüyorum.
@@ -21,6 +21,7 @@ Ben "Örnek koy" ile hemen deneyebiliyorum. **Örnekteki paket fiyatları, eşya
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 **Parayı kuruşla tuttum.** JavaScript'te `0.1 * 3` tam olarak `0.3` etmiyor. Para hesabında bu küçük hatalar birikebilir. Ben bu yüzden her fiyatı kuruş cinsinden tam sayı olarak tutuyorum. "1.499,99", "1,499.99" ve "₺ 50" gibi yazımları da okuyabiliyorum.
 
 **En ucuz paket kombinasyonu.** Bu, "her paketten istediğim kadar alabilirim, en az N jetona en ucuz nasıl ulaşırım?" sorusu. Bilgisayar biliminde buna sınırsız sırt çantası problemi deniyor. Ben bunu **dinamik programlama** ile çözdüm: 1 jetondan başlayıp her jeton sayısına en ucuz nasıl ulaşılacağını sırayla hesaplıyorum. Her sayı için bir önceki cevabı kullanıyorum. Fiyatlar eşitse daha az artan jetonu, sonra daha az paketi seçiyorum.

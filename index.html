@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,101 @@
   <title>Jeton Gerçeği</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 0; color: var(--soft); }
+main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; padding: 14px 28px 28px; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; }
+.not.ust { margin: -6px 0 10px; }
+.sessiz { color: var(--soft); }
+
+button, .dugme { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--gold); color: var(--ink); }
+button:hover, .dugme:hover { filter: brightness(1.1); }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+.tehlike { color: #ff8f86; }
+.dugme input { display: none; }
+input { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 100%; min-width: 0; }
+input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+input.hatali { border-color: var(--red); }
+label { color: var(--soft); font-size: 13px; }
+
+.liste { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.liste li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; }
+.liste .ad { font-weight: 600; overflow-wrap: anywhere; }
+.liste .ad small { display: block; font-weight: 400; color: var(--soft); font-size: 13px; }
+.liste .jeton { font-weight: 800; color: var(--gold); white-space: nowrap; }
+.liste.kucuk li { font-size: 14px; padding: 7px 12px; }
+.sil { background: none; color: var(--soft); padding: 2px 6px; font-size: 18px; }
+.satir-form { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; gap: 8px; }
+.bakiye, .limit { display: grid; gap: 4px; margin-top: 12px; max-width: 260px; }
+
+/* Sonuç */
+.sonuc { border-color: var(--gold); background: linear-gradient(160deg, #2a2108, var(--ink2) 60%); }
+.sonuc .ust-yazi { color: var(--soft); margin: 0; }
+.sonuc .dev { font-size: 52px; font-weight: 800; color: var(--gold); line-height: 1.1; margin: 4px 0 8px; }
+.cipler { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.cip { background: var(--ink); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
+.bilgiler { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bilgiler li { font-size: 15px; padding-left: 26px; position: relative; }
+.bilgiler li::before { position: absolute; left: 0; }
+.bilgiler .artan::before { content: '🪙'; }
+.bilgiler .fazla::before { content: '📦'; }
+.bilgiler .saf::before { content: '⚠️'; }
+.bilgiler b { color: var(--gold); }
+.bilgiler .kotu b { color: var(--orange); }
+
+/* Paketler */
+.paketler { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-bottom: 6px; }
+.paketler th { text-align: left; font-size: 12px; color: var(--soft); font-weight: 600; padding: 0 6px; }
+.paketler td { padding: 0 6px 0 0; vertical-align: middle; }
+.paketler td:nth-child(3) { font-size: 14px; white-space: nowrap; }
+.rozet { font-size: 11px; font-weight: 800; background: var(--green); color: var(--ink); border-radius: 6px; padding: 2px 6px; margin-left: 4px; }
+.rozet.kotu { background: var(--orange); }
+
+.cevir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 16px; color: var(--cream); }
+.cevir span { display: flex; align-items: center; gap: 8px; }
+.cevir input { width: 120px; }
+.cevir b { color: var(--gold); font-size: 18px; }
+
+.harcama-form { display: grid; grid-template-columns: auto minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: 8px; }
+.aylar { display: grid; gap: 8px; margin: 14px 0 12px; }
+.ay { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
+.ay .cubuk { height: 14px; background: var(--ink); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; position: relative; }
+.ay .cubuk i { position: absolute; inset: 0 auto 0 0; background: var(--green); border-radius: 7px; }
+.ay.yaklasti .cubuk i { background: var(--gold); }
+.ay.asti .cubuk i { background: var(--red); }
+.ay .tutar { font-weight: 800; white-space: nowrap; }
+.ay.asti .tutar { color: #ff8f86; }
+
+.islemler { display: flex; flex-wrap: wrap; gap: 8px; }
+.islemler .not { flex-basis: 100%; }
+
+@media (max-width: 900px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+}
+@media (max-width: 560px) {
+  .satir-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .satir-form input:first-child { grid-column: 1 / -1; }
+  .harcama-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .harcama-form #hNot { grid-column: 1 / -1; }
+  .harcama-form button { grid-column: 1 / -1; }
+  .sonuc .dev { font-size: 40px; }
+  .ay { grid-template-columns: 84px minmax(0, 1fr) auto; }
+}
+</style>
 </head>
 <body>
   <header>
@@ -70,6 +165,352 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Jeton Gerçeği: oyun içi paranın gerçek fiyatını hesaplama.
+// Para her yerde kuruş (tam sayı) olarak tutulur; ondalık hatası olmasın.
+
+const ENFAZLA_JETON = 200000;
+
+// "149,99" / "149.99" / "1.499,99" -> kuruş
+function kurus(yazi) {
+  let s = String(yazi).trim().replace(/\s|₺|TL/gi, '');
+  if (!s) return null;
+  if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');   // Türkçe: 1.499,99
+  else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s)) s = s.replace(/,/g, '');  // İngilizce: 1,499.99
+  if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  return Math.round(parseFloat(s) * 100);
+}
+
+// kuruş -> "1.499,99 TL"
+const tl = k => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+
+// Bir jetonun kaç kuruş olduğu (ne kadar küçükse paket o kadar avantajlı)
+const birimFiyat = p => p.fiyat / p.jeton;
+
+function gecerliPaketler(paketler) {
+  return paketler.filter(p => Number.isInteger(p.jeton) && p.jeton > 0 && Number.isInteger(p.fiyat) && p.fiyat > 0);
+}
+
+// En iyi ve en kötü oran (kuruş / jeton)
+function oranlar(paketler) {
+  const g = gecerliPaketler(paketler);
+  if (!g.length) return null;
+  const s = [...g].sort((a, b) => birimFiyat(a) - birimFiyat(b));
+  return { enIyi: s[0], enKotu: s[s.length - 1] };
+}
+
+// --- En ucuz alım ---
+// En az "ihtiyac" kadar jeton almanın en ucuz yolu. Her paketten istediğim kadar alabilirim.
+// Dinamik programlama: maliyet[j] = tam j jetona en ucuz ulaşma.
+// Eşitlikte daha az artan jeton, sonra daha az paket seçilir.
+function enUcuzAlim(paketler, ihtiyac) {
+  const g = gecerliPaketler(paketler);
+  if (!g.length) return null;
+  ihtiyac = Math.max(0, Math.ceil(ihtiyac));
+  if (ihtiyac === 0) return { adetler: g.map(() => 0), paketler: g, jeton: 0, fiyat: 0, artan: 0 };
+  if (ihtiyac > ENFAZLA_JETON) throw new Error(`En fazla ${ENFAZLA_JETON.toLocaleString('tr-TR')} jeton hesaplayabiliyorum.`);
+
+  const ust = ihtiyac + Math.max(...g.map(p => p.jeton)) - 1;
+  const maliyet = new Float64Array(ust + 1).fill(Infinity);
+  const sayi = new Int32Array(ust + 1);
+  const son = new Int16Array(ust + 1).fill(-1);
+  maliyet[0] = 0;
+  for (let j = 1; j <= ust; j++) {
+    for (let i = 0; i < g.length; i++) {
+      const p = g[i];
+      if (p.jeton > j || maliyet[j - p.jeton] === Infinity) continue;
+      const m = maliyet[j - p.jeton] + p.fiyat, s = sayi[j - p.jeton] + 1;
+      if (m < maliyet[j] || (m === maliyet[j] && s < sayi[j])) { maliyet[j] = m; sayi[j] = s; son[j] = i; }
+    }
+  }
+  let enIyi = -1;
+  for (let j = ihtiyac; j <= ust; j++) if (maliyet[j] < (enIyi < 0 ? Infinity : maliyet[enIyi])) enIyi = j;
+  const adetler = g.map(() => 0);
+  for (let j = enIyi; j > 0; j -= g[son[j]].jeton) adetler[son[j]]++;
+  return { adetler, paketler: g, jeton: enIyi, fiyat: maliyet[enIyi], artan: enIyi - ihtiyac };
+}
+
+// Saf yol: hep en avantajlı (en büyük) paketten almak. Çoğu zaman en ucuzu değil!
+function hepEnIyiOranla(paketler, ihtiyac) {
+  const o = oranlar(paketler);
+  if (!o || ihtiyac <= 0) return null;
+  const adet = Math.ceil(ihtiyac / o.enIyi.jeton);
+  return { paket: o.enIyi, adet, jeton: adet * o.enIyi.jeton, fiyat: adet * o.enIyi.fiyat, artan: adet * o.enIyi.jeton - ihtiyac };
+}
+
+// --- Bir alışverişin gerçeği ---
+// eşyalar: [{ ad, jeton }], bakiye: elimdeki jeton
+function alisveris(paketler, esyalar, bakiye = 0) {
+  const toplam = esyalar.reduce((x, e) => x + (Number.isFinite(e.jeton) && e.jeton > 0 ? e.jeton : 0), 0);
+  const eksik = Math.max(0, toplam - Math.max(0, bakiye));
+  const alim = enUcuzAlim(paketler, eksik);
+  const o = oranlar(paketler);
+  if (!alim || !o) return null;
+  // Paket zorunluluğu olmasa (jetonu tek tek en iyi oranla alabilsem) ne öderdim?
+  const idealFiyat = Math.round(eksik * birimFiyat(o.enIyi));
+  const kalanBakiye = Math.max(0, bakiye) + alim.jeton - toplam;
+  return {
+    toplam, eksik, alim, idealFiyat,
+    fazladan: alim.fiyat - idealFiyat,                    // paketler yüzünden ödediğim fazla
+    kalanBakiye,
+    kalanDeger: Math.round(kalanBakiye * birimFiyat(o.enIyi)),
+    esyaFiyatlari: esyalar.map(e => ({ ...e, enIyi: Math.round(e.jeton * birimFiyat(o.enIyi)), enKotu: Math.round(e.jeton * birimFiyat(o.enKotu)) })),
+  };
+}
+
+// Kaç jeton kaç TL eder?
+function donustur(paketler, jeton) {
+  const o = oranlar(paketler);
+  if (!o) return null;
+  return { enIyi: Math.round(jeton * birimFiyat(o.enIyi)), enKotu: Math.round(jeton * birimFiyat(o.enKotu)), enUcuzAlim: enUcuzAlim(paketler, jeton) };
+}
+
+// --- Harcama günlüğü ---
+// kayıt: { tarih: 'YYYY-MM-DD', fiyat: kuruş, not }
+function aylik(kayitlar) {
+  const m = new Map();
+  for (const k of kayitlar) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(k.tarih) || !Number.isInteger(k.fiyat)) continue;
+    const ay = k.tarih.slice(0, 7);
+    m.set(ay, (m.get(ay) || 0) + k.fiyat);
+  }
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([ay, toplam]) => ({ ay, toplam }));
+}
+
+function limitDurumu(toplam, limit) {
+  if (!limit) return { oran: 0, durum: 'yok' };
+  const oran = toplam / limit;
+  return { oran, durum: oran > 1 ? 'asti' : oran >= 0.8 ? 'yaklasti' : 'iyi', kalan: limit - toplam };
+}
+
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const ayAdi = ay => `${AYLAR[+ay.slice(5, 7) - 1]} ${ay.slice(0, 4)}`;
+
+// --- Uydurma örnek: fiyatlar gerçek bir oyunun fiyatı değil ---
+const ORNEK = {
+  paketler: [
+    { jeton: 80, fiyat: 4999 },
+    { jeton: 400, fiyat: 19999 },
+    { jeton: 800, fiyat: 37999 },
+    { jeton: 1700, fiyat: 74999 },
+    { jeton: 4500, fiyat: 189999 },
+  ],
+  esyalar: [
+    { ad: 'Ejderha kostümü', jeton: 1350 },
+    { ad: 'Uçan kaykay', jeton: 650 },
+    { ad: 'Sezon kartı', jeton: 950 },
+  ],
+  bakiye: 120,
+  limit: 50000,
+  kayitlar: [
+    { tarih: '2026-09-04', fiyat: 19999, not: '400 jeton' },
+    { tarih: '2026-09-21', fiyat: 4999, not: '80 jeton' },
+    { tarih: '2026-10-02', fiyat: 37999, not: '800 jeton' },
+    { tarih: '2026-10-15', fiyat: 4999, not: '80 jeton' },
+    { tarih: '2026-10-28', fiyat: 19999, not: '400 jeton' },
+    { tarih: '2026-11-01', fiyat: 4999, not: '80 jeton' },
+  ],
+};
+
+// --- Yedek ---
+function yedekAl(v) { return JSON.stringify({ tur: 'jeton-gercegi', surum: 1, ...v }, null, 2); }
+function yedekOku(metin) {
+  const d = JSON.parse(metin);
+  if (d?.tur !== 'jeton-gercegi') throw new Error('Bu dosya bir Jeton Gerçeği yedeği değil.');
+  const tam = x => Number.isInteger(x) && x > 0;
+  return {
+    paketler: (Array.isArray(d.paketler) ? d.paketler : []).filter(p => tam(p?.jeton) && tam(p?.fiyat)).slice(0, 12).map(p => ({ jeton: p.jeton, fiyat: p.fiyat })),
+    esyalar: (Array.isArray(d.esyalar) ? d.esyalar : []).filter(e => tam(e?.jeton)).slice(0, 30).map(e => ({ ad: String(e.ad || 'Eşya').slice(0, 40), jeton: e.jeton })),
+    bakiye: Number.isInteger(d.bakiye) && d.bakiye >= 0 ? d.bakiye : 0,
+    limit: Number.isInteger(d.limit) && d.limit >= 0 ? d.limit : 0,
+    kayitlar: (Array.isArray(d.kayitlar) ? d.kayitlar : []).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k?.tarih) && tam(k?.fiyat)).slice(0, 500)
+      .map(k => ({ tarih: k.tarih, fiyat: k.fiyat, not: String(k.not || '').slice(0, 60) })),
+  };
+}
+
+return { ENFAZLA_JETON, ORNEK, alisveris, ayAdi, aylik, birimFiyat, donustur, enUcuzAlim, gecerliPaketler, hepEnIyiOranla, kurus, limitDurumu, oranlar, tl, yedekAl, yedekOku };
+})();
+// ---- app.mjs ----
+const { kurus, tl, birimFiyat, oranlar, alisveris, hepEnIyiOranla, donustur, aylik, limitDurumu, ayAdi, ORNEK, yedekAl, yedekOku } = __core;
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'jeton-gercegi-v1';
+const BOS = { paketler: [{ jeton: 100, fiyat: 4999 }], esyalar: [], bakiye: 0, limit: 0, kayitlar: [] };
+
+let veri = structuredClone(BOS);
+
+function kaydet() { try { localStorage.setItem(ANAHTAR, yedekAl(veri)); } catch { /* özel pencere */ } }
+function yukle() { try { const m = localStorage.getItem(ANAHTAR); if (m) veri = yedekOku(m); } catch { /* bozuk */ } }
+
+const kacama = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sayi = n => n.toLocaleString('tr-TR');
+const tlYazi = k => tl(k);
+const tlKutu = k => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\./g, '');
+
+// ---------- Eşyalar ----------
+function esyalariCiz(sonuc) {
+  const ol = $('esyalar');
+  ol.innerHTML = veri.esyalar.length ? '' : '<li class="sessiz" style="display:block">Henüz bir şey eklemedim.</li>';
+  veri.esyalar.forEach((e, i) => {
+    const f = sonuc?.esyaFiyatlari[i];
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="ad">${kacama(e.ad)}${f ? `<small>${f.enIyi === f.enKotu ? tlYazi(f.enIyi) : `${tlYazi(f.enIyi)} – ${tlYazi(f.enKotu)}`}</small>` : ''}</span>
+      <span class="jeton">${sayi(e.jeton)} 🪙</span>
+      <button class="sil" aria-label="${kacama(e.ad)} sil">×</button>`;
+    li.querySelector('.sil').onclick = () => { veri.esyalar.splice(i, 1); kaydet(); hesapla(); };
+    ol.append(li);
+  });
+}
+
+$('esyaForm').onsubmit = ev => {
+  ev.preventDefault();
+  const ad = $('esyaAd').value.trim(), jeton = Math.round(+$('esyaJeton').value);
+  if (!ad || !(jeton > 0)) return;
+  if (veri.esyalar.length >= 30) { $('islemYazi').textContent = 'En fazla 30 eşya ekleyebiliyorum.'; return; }
+  veri.esyalar.push({ ad, jeton });
+  $('esyaAd').value = ''; $('esyaJeton').value = ''; $('esyaAd').focus();
+  kaydet(); hesapla();
+};
+$('bakiye').oninput = () => { const b = Math.round(+$('bakiye').value); veri.bakiye = b >= 0 ? b : 0; kaydet(); hesapla(); };
+
+// ---------- Sonuç ----------
+function sonucCiz(s) {
+  const k = $('sonuc');
+  if (!oranlar(veri.paketler)) { k.innerHTML = '<p class="sessiz">Önce mağazadaki paketleri yazmalıyım.</p>'; return; }
+  if (!s || s.toplam === 0) { k.innerHTML = '<p class="ust-yazi">Almak istediğim bir şey ekleyince burada gerçek fiyatı çıkacak.</p>'; return; }
+  if (s.eksik === 0) {
+    k.innerHTML = `<p class="ust-yazi">Bunlar toplam ${sayi(s.toplam)} jeton.</p><div class="dev">0 TL</div>
+      <ul class="bilgiler"><li class="artan">Elimdeki jeton yetiyor. Sonra <b>${sayi(s.kalanBakiye)} jeton</b> kalır.</li></ul>`;
+    return;
+  }
+  const a = s.alim;
+  const cipler = a.adetler.map((n, i) => n ? `<span class="cip">${n} × ${sayi(a.paketler[i].jeton)} jeton</span>` : '').join('');
+  const saf = hepEnIyiOranla(veri.paketler, s.eksik);
+  const safFark = saf && saf.fiyat > a.fiyat ? `<li class="saf kotu">"En avantajlı paketi alayım" deseydim ${saf.adet} × ${sayi(saf.paket.jeton)} alıp <b>${tlYazi(saf.fiyat)}</b> öderdim, ${sayi(saf.artan)} jeton artardı.</li>` : '';
+  k.innerHTML = `<p class="ust-yazi">Bunlar toplam ${sayi(s.toplam)} jeton.${veri.bakiye ? ` Elimde ${sayi(veri.bakiye)} var, ${sayi(s.eksik)} eksik.` : ''} En ucuz yoldan almak:</p>
+    <div class="dev">${tlYazi(a.fiyat)}</div>
+    <div class="cipler">${cipler}</div>
+    <ul class="bilgiler">
+      <li class="artan">Alışverişten sonra <b>${sayi(s.kalanBakiye)} jeton</b> artar (yaklaşık ${tlYazi(s.kalanDeger)}).${s.kalanBakiye > 0 ? ' Bu artan jeton beni yine mağazaya çeker.' : ''}</li>
+      <li class="fazla ${s.fazladan > 0 ? 'kotu' : ''}">Jetonu tek tek en iyi fiyattan alabilseydim ${tlYazi(s.idealFiyat)} olurdu. Paketler tam denk gelmediği için <b>${tlYazi(s.fazladan)}</b> fazladan ödüyorum.</li>
+      ${safFark}
+    </ul>`;
+}
+
+// ---------- Paketler ----------
+function paketleriCiz() {
+  const tb = $('paketler');
+  tb.innerHTML = '';
+  veri.paketler.forEach((p, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><input type="number" min="1" step="1" value="${p.jeton}" aria-label="${i + 1}. paketin jetonu"></td>
+      <td><input inputmode="decimal" value="${tlKutu(p.fiyat)}" aria-label="${i + 1}. paketin fiyatı"></td>
+      <td class="oran"></td>
+      <td><button class="sil" aria-label="${i + 1}. paketi sil">×</button></td>`;
+    const [jIn, fIn] = tr.querySelectorAll('input');
+    jIn.oninput = () => { const j = Math.round(+jIn.value); jIn.classList.toggle('hatali', !(j > 0)); if (j > 0) { p.jeton = j; kaydet(); hesapla(); } };
+    fIn.oninput = () => { const k = kurus(fIn.value); fIn.classList.toggle('hatali', !(k > 0)); if (k > 0) { p.fiyat = k; kaydet(); hesapla(); } };
+    tr.querySelector('.sil').onclick = () => { veri.paketler.splice(i, 1); kaydet(); paketleriCiz(); hesapla(); };
+    tb.append(tr);
+  });
+}
+function oranlariYaz() {
+  const o = oranlar(veri.paketler);
+  [...$('paketler').rows].forEach((tr, i) => {
+    const p = veri.paketler[i];
+    const rozet = o && veri.paketler.length > 1 ? (p === o.enIyi ? '<span class="rozet">en iyi</span>' : p === o.enKotu ? '<span class="rozet kotu">en pahalı</span>' : '') : '';
+    tr.querySelector('.oran').innerHTML = `${tlYazi(Math.round(birimFiyat(p) * 100))}${rozet}`;
+  });
+}
+$('paketEkle').onclick = () => {
+  if (veri.paketler.length >= 12) return;
+  veri.paketler.push({ jeton: 100, fiyat: 4999 });
+  kaydet(); paketleriCiz(); hesapla();
+};
+
+// ---------- Çevirici ----------
+function ceviriciCiz() {
+  const j = Math.max(0, Math.round(+$('cevirJeton').value || 0));
+  const d = j > 0 && j <= 200000 ? donustur(veri.paketler, j) : null;
+  if (!d) { $('cevirSonuc').textContent = '='; $('cevirNot').textContent = j > 200000 ? 'Bu kadar büyük sayıyı hesaplamıyorum.' : ''; return; }
+  $('cevirSonuc').textContent = d.enIyi === d.enKotu ? `= ${tlYazi(d.enIyi)}` : `= ${tlYazi(d.enIyi)} – ${tlYazi(d.enKotu)}`;
+  $('cevirNot').textContent = `En büyük paketin oranıyla en ucuz, en küçük paketin oranıyla en pahalı. Bu kadar jetonu almanın en ucuz yolu ${tlYazi(d.enUcuzAlim.fiyat)}.`;
+}
+$('cevirJeton').oninput = ceviriciCiz;
+
+// ---------- Harcama günlüğü ----------
+function harcamaCiz() {
+  const ay = aylik(veri.kayitlar).slice(-6);
+  const enCok = Math.max(veri.limit || 0, ...ay.map(a => a.toplam), 1);
+  $('aylar').innerHTML = ay.length ? ay.map(a => {
+    const l = limitDurumu(a.toplam, veri.limit);
+    return `<div class="ay ${l.durum}"><span>${ayAdi(a.ay)}</span><div class="cubuk"><i style="width:${Math.min(100, a.toplam / enCok * 100)}%"></i></div>
+      <span class="tutar">${tlYazi(a.toplam)}${l.durum === 'asti' ? ' ⚠️' : ''}</span></div>`;
+  }).join('') + (veri.limit ? `<p class="not">Sınırım ayda ${tlYazi(veri.limit)}.${ay.some(a => limitDurumu(a.toplam, veri.limit).durum === 'asti') ? ' Kırmızı aylarda sınırı aştım.' : ''}</p>` : '')
+    : '<p class="sessiz">Henüz bir harcama yazmadım.</p>';
+  const ol = $('kayitlar');
+  ol.innerHTML = '';
+  veri.kayitlar.map((k, i) => ({ k, i })).sort((a, b) => b.k.tarih.localeCompare(a.k.tarih)).slice(0, 5).forEach(({ k, i }) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="ad">${k.tarih.split('-').reverse().join('.')}${k.not ? ` <small style="display:inline">· ${kacama(k.not)}</small>` : ''}</span><span class="jeton">${tlYazi(k.fiyat)}</span><button class="sil" aria-label="Harcamayı sil">×</button>`;
+    li.querySelector('.sil').onclick = () => { veri.kayitlar.splice(i, 1); kaydet(); harcamaCiz(); };
+    ol.append(li);
+  });
+}
+$('harcamaForm').onsubmit = ev => {
+  ev.preventDefault();
+  const f = kurus($('hFiyat').value), t = $('hTarih').value;
+  $('hFiyat').classList.toggle('hatali', !(f > 0));
+  if (!(f > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return;
+  veri.kayitlar.push({ tarih: t, fiyat: f, not: $('hNot').value.trim().slice(0, 60) });
+  $('hFiyat').value = ''; $('hNot').value = '';
+  kaydet(); harcamaCiz();
+};
+$('limit').oninput = () => {
+  const v = $('limit').value.trim(), k = v ? kurus(v) : 0;
+  $('limit').classList.toggle('hatali', k === null);
+  if (k !== null) { veri.limit = k; kaydet(); harcamaCiz(); }
+};
+
+// ---------- Hepsi ----------
+function hesapla() {
+  let s = null;
+  try { s = alisveris(veri.paketler, veri.esyalar, veri.bakiye); }
+  catch (e) { $('sonuc').innerHTML = `<p class="sessiz">${kacama(e.message)}</p>`; esyalariCiz(null); oranlariYaz(); ceviriciCiz(); return; }
+  esyalariCiz(s); sonucCiz(s); oranlariYaz(); ceviriciCiz();
+}
+function hepsiniCiz() {
+  $('bakiye').value = veri.bakiye;
+  $('limit').value = veri.limit ? tlKutu(veri.limit) : '';
+  paketleriCiz(); hesapla(); harcamaCiz();
+}
+
+$('ornek').onclick = () => { veri = structuredClone(ORNEK); kaydet(); hepsiniCiz(); $('islemYazi').textContent = 'Örnek yüklendi. Paket fiyatları, eşyalar ve harcamalar uydurma.'; };
+$('yedekAl').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([yedekAl(veri)], { type: 'application/json' }));
+  a.download = 'jeton-gercegi-yedek.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('yedekYukle').onchange = async ev => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try { veri = yedekOku(await f.text()); kaydet(); hepsiniCiz(); $('islemYazi').textContent = `Yedek yüklendi: ${veri.paketler.length} paket, ${veri.esyalar.length} eşya, ${veri.kayitlar.length} harcama.`; }
+  catch (err) { $('islemYazi').textContent = err instanceof SyntaxError ? 'Bu dosyayı okuyamadım.' : err.message; }
+  ev.target.value = '';
+};
+$('sifirla').onclick = () => {
+  if (!confirm('Paketler, eşyalar ve harcamalar silinsin mi?')) return;
+  veri = structuredClone(BOS); kaydet(); hepsiniCiz();
+  $('islemYazi').textContent = 'Her şey silindi.';
+};
+
+$('hTarih').value = new Date().toISOString().slice(0, 10);
+yukle();
+if (new URLSearchParams(location.search).has('ornek')) veri = structuredClone(ORNEK);
+hepsiniCiz();
+</script>
 </body>
 </html>
